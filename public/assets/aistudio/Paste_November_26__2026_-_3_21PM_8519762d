@@ -1,0 +1,1589 @@
+# ROLE AND OBJECTIVE
+
+Act as a Senior Full-Stack MERN Stack Developer, Software Architect, UI/UX Designer, Database Engineer and QA Engineer.
+
+Build a complete, production-quality, responsive web application named:
+
+# SMART INVENTORY AND ORDER MANAGEMENT SYSTEM
+
+Project Level: Intermediate to Advanced  
+Suggested Development Duration: 15–20 Working Days
+
+The application must follow all the business requirements, functional modules, technical requirements, database requirements and business rules provided below.
+
+The application must be a REAL, WORKING FULL-STACK APPLICATION.
+
+Do not create a static frontend, visual-only prototype, dummy dashboard or non-functional demonstration.
+
+Every module, button, form, table, filter, search bar, dashboard card and navigation item must work correctly and connect to the backend wherever applicable.
+
+---
+
+# 1. TECHNOLOGY STACK (MANDATORY)
+
+Use ONLY the following primary technology stack.
+
+## Frontend
+
+- React.js
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- React Router DOM
+- Axios for API communication
+- Context API for authentication and global state management
+- Lucide React for icons
+- Recharts for dashboard charts
+- React Toastify or an equivalent notification library
+
+## Backend
+
+- Node.js
+- Express.js
+- RESTful API architecture
+- JWT (JSON Web Token) authentication
+- bcrypt for password hashing
+- Express middleware for authentication, authorization and validation
+
+## Database
+
+- MongoDB
+- Mongoose ODM
+- MongoDB transactions where supported
+
+## Development Tools
+
+- Visual Studio Code
+- Git and GitHub
+- Postman for API testing
+- npm for package management
+- Environment variables using dotenv
+
+IMPORTANT:
+Do not replace MongoDB with MySQL, PostgreSQL or Firebase.
+Do not replace React with another frontend framework.
+Do not replace Express.js or Node.js with Python or other backend technologies.
+
+---
+
+# 2. PROJECT BUSINESS BACKGROUND
+
+A small or medium-sized retail/distribution business manages products, suppliers, inventory and customer orders.
+
+Currently, stock updates are handled manually. Sales employees must check product availability before confirming orders.
+
+This creates problems such as:
+
+- Inaccurate inventory records.
+- Duplicate order processing.
+- Overselling products.
+- Difficulty tracking supplier information.
+- Lack of stock movement history.
+- Difficulty identifying low-stock products.
+- Poor visibility into sales performance.
+- Lack of centralized reporting.
+
+To solve these problems, develop a centralized Smart Inventory and Order Management System.
+
+The application should allow administrators, inventory managers, sales employees and viewers to manage or monitor business operations according to their permissions.
+
+---
+
+# 3. UI/UX DESIGN REQUIREMENTS
+
+IMPORTANT: Design quality is a major priority.
+
+Create a modern, professional inventory management dashboard with an Amazon-inspired user experience.
+
+Use Amazon's familiar design principles for navigation, product discovery, search, filtering, product presentation and information hierarchy.
+
+Do not copy Amazon's logo, brand identity or exact page design.
+
+## 3.1 Theme
+
+Use a LIGHT THEME throughout the entire application.
+
+Suggested color palette:
+
+- Primary: #232F3E (dark navy)
+- Secondary: #37475A (slate navy)
+- Accent: #FF9900 (Amazon-inspired orange)
+- Background: #F5F7FA
+- Card Background: #FFFFFF
+- Primary Text: #1F2937
+- Secondary Text: #64748B
+- Success: #16A34A
+- Warning: #F59E0B
+- Danger: #DC2626
+- Border: #E5E7EB
+
+Use orange selectively for important actions, highlights and active elements.
+
+Avoid excessive bright colors.
+
+## 3.2 Layout
+
+Create a professional dashboard layout with:
+
+TOP NAVIGATION BAR:
+- Application logo and name.
+- Global search bar.
+- Notification icon.
+- User profile avatar.
+- User name and role.
+- Profile dropdown.
+- Logout option.
+
+LEFT SIDEBAR:
+- Dashboard
+- Products
+- Categories
+- Suppliers
+- Inventory
+- Stock Movements
+- Orders
+- Low Stock Alerts
+- Reports
+- User Management (Admin only)
+- Settings
+- Logout
+
+The sidebar must:
+- Have clear Lucide icons.
+- Highlight the currently active page.
+- Support collapse and expand.
+- Support mobile navigation.
+- Display menu items based on user permissions.
+
+MAIN CONTENT:
+- Page title and description.
+- Breadcrumb navigation.
+- Action buttons.
+- Summary cards.
+- Search and filter sections.
+- Data tables.
+- Charts and reports.
+
+## 3.3 Design Style
+
+Use:
+- Clean and modern SaaS dashboard design.
+- White cards with subtle shadows.
+- Rounded corners (8–12px).
+- Consistent spacing.
+- Professional typography.
+- Clear visual hierarchy.
+- Attractive product thumbnails.
+- Well-designed status badges.
+- Smooth hover effects.
+- Subtle transitions.
+- Responsive layouts.
+
+Avoid:
+- Excessive gradients.
+- Overly large text.
+- Cluttered layouts.
+- Unnecessary animations.
+- Too many colors.
+- Poorly aligned components.
+- Generic unstyled HTML elements.
+
+## 3.4 Responsive Design
+
+The application must work on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+On mobile:
+- Sidebar should become a slide-out menu.
+- Tables should support responsive scrolling or suitable card layouts.
+- Forms should fit the screen.
+- Dashboard cards should stack vertically.
+- Navigation should remain usable.
+
+---
+
+# 4. USER ROLES AND PERMISSIONS
+
+Implement four roles.
+
+## ADMIN
+
+Full access to the application.
+
+Permissions:
+- View dashboard.
+- Manage users.
+- Create, update and deactivate users.
+- Assign user roles.
+- Manage products.
+- Manage categories.
+- Manage suppliers.
+- Receive stock.
+- Adjust stock.
+- View stock movements.
+- Create and manage orders.
+- Confirm and cancel orders.
+- View all reports.
+- View audit history.
+
+## INVENTORY MANAGER
+
+Permissions:
+- View dashboard.
+- Manage products.
+- Manage categories.
+- Manage suppliers.
+- Receive inventory.
+- Adjust stock.
+- Issue stock with authorization.
+- View stock movements.
+- View low-stock alerts.
+- View inventory reports.
+
+Cannot manage users or access unauthorized administrative functions.
+
+## SALES EMPLOYEE
+
+Permissions:
+- View dashboard information permitted for sales.
+- View products.
+- Search product availability.
+- Create customer orders.
+- View permitted orders.
+- Update permitted order statuses.
+- Cancel eligible orders according to business rules.
+
+Cannot independently adjust inventory.
+
+## VIEWER
+
+Read-only access.
+
+Permissions:
+- View products.
+- View inventory.
+- View orders.
+- View reports.
+- View low-stock products.
+
+Cannot create, update, delete, confirm, cancel or adjust records.
+
+IMPORTANT:
+Implement role-based authorization on the BACKEND, not only by hiding frontend buttons.
+
+---
+
+# 5. AUTHENTICATION AND AUTHORIZATION MODULE
+
+Create a secure authentication system.
+
+Features:
+
+1. Login using email and password.
+2. Password hashing using bcrypt.
+3. JWT token generation.
+4. Protected frontend routes.
+5. Protected backend APIs.
+6. Role-based access middleware.
+7. Logout.
+8. User activation/deactivation.
+9. Session handling.
+10. Proper validation and error messages.
+
+Login page design:
+
+- Professional centered login card.
+- Application logo.
+- Email input.
+- Password input with show/hide option.
+- Remember-me option only if implemented securely.
+- Login button.
+- Form validation.
+- Loading state.
+- Error notification.
+
+Security requirements:
+
+- Never store plain-text passwords.
+- Never expose passwordHash through API responses.
+- Never hardcode JWT secrets.
+- Use environment variables.
+- Validate JWT expiration.
+- Protect sensitive endpoints.
+- Do not trust frontend role information.
+- Use secure token storage and appropriate cookie settings if using cookie-based authentication.
+
+Create an initial admin account through a secure seed script or setup process.
+
+Do not expose default credentials in a public production deployment.
+
+---
+
+# 6. DASHBOARD MODULE
+
+Create a professional dashboard with real database information.
+
+Dashboard summary cards:
+
+1. Total Products.
+2. Total Orders.
+3. Total Inventory Units.
+4. Low Stock Products.
+5. Total Sales.
+6. Pending Orders.
+
+Each card should contain:
+- Relevant Lucide icon.
+- Main numerical value.
+- Descriptive label.
+- Appropriate visual indicator.
+- Clickable navigation to its related module where applicable.
+
+## Dashboard Charts
+
+Use Recharts.
+
+Create:
+
+1. Sales Overview Chart
+   - Daily, weekly or monthly sales.
+   - Date-range selection.
+
+2. Order Status Chart
+   - Pending.
+   - Confirmed.
+   - Processing.
+   - Completed.
+   - Cancelled.
+
+3. Inventory Overview
+   - In-stock products.
+   - Low-stock products.
+   - Out-of-stock products.
+
+4. Top-Selling Products
+   - Product name.
+   - Units sold.
+   - Sales amount.
+
+## Recent Activity
+
+Display:
+- Recent orders.
+- Recent stock movements.
+- Recently added products.
+- Recent order status changes.
+
+All dashboard data must come from MongoDB through backend APIs.
+
+Do not use hardcoded chart values.
+
+---
+
+# 7. PRODUCT MANAGEMENT MODULE
+
+Create a professional product catalogue similar to the product browsing experience of Amazon, adapted for internal business administration.
+
+## Product Fields
+
+- Product image.
+- Product name.
+- SKU.
+- Description.
+- Category.
+- Supplier.
+- Selling price.
+- Current quantity.
+- Reorder level.
+- Active/inactive status.
+- Created date.
+- Updated date.
+
+## Features
+
+- Add new product.
+- Edit product.
+- View product details.
+- Deactivate product.
+- Search products.
+- Filter by category.
+- Filter by supplier.
+- Filter by stock status.
+- Sort by name.
+- Sort by price.
+- Sort by quantity.
+- Sort by newest.
+- Pagination.
+
+## Product Catalogue UI
+
+Use attractive product cards or a table/grid view.
+
+Each product card should display:
+- Product image.
+- Product name.
+- SKU.
+- Price.
+- Available quantity.
+- Category.
+- Stock status.
+- View details button.
+
+Provide a toggle between grid view and table view.
+
+Product form validation:
+
+- Product name is required.
+- SKU is required and unique.
+- Category is required.
+- Supplier must be valid where required.
+- Price must be greater than zero.
+- Quantity cannot be negative.
+- Reorder level cannot be negative.
+
+Prevent duplicate SKUs using MongoDB unique indexes and proper backend error handling.
+
+---
+
+# 8. CATEGORY MANAGEMENT MODULE
+
+Create a category management page.
+
+Category fields:
+
+- Category name.
+- Description.
+- Active status.
+- Created date.
+
+Features:
+
+- Add category.
+- Edit category.
+- View category.
+- Deactivate category.
+- Search category.
+- View number of products in each category.
+
+Prevent accidental deletion or deactivation of categories associated with active products unless the operation is handled safely.
+
+---
+
+# 9. SUPPLIER MANAGEMENT MODULE
+
+Create a supplier management system.
+
+Supplier fields:
+
+- Supplier name.
+- Email.
+- Phone number.
+- Address.
+- Description.
+- Active/inactive status.
+- Created date.
+
+Features:
+
+- Add supplier.
+- Edit supplier.
+- View supplier details.
+- Deactivate supplier.
+- Search suppliers.
+- Filter suppliers.
+- View products associated with each supplier.
+
+Supplier details page should show:
+- Contact information.
+- Associated products.
+- Current stock of supplied products.
+- Product count.
+
+---
+
+# 10. INVENTORY MANAGEMENT MODULE
+
+This is one of the most important modules.
+
+Create a centralized inventory management system.
+
+## Inventory Operations
+
+A. Stock Receipt
+
+When new stock arrives:
+
+- Select product.
+- Enter received quantity.
+- Enter reason/reference.
+- Record previous quantity.
+- Calculate new quantity.
+- Update product quantity.
+- Create stock movement record.
+
+B. Stock Adjustment
+
+Authorized inventory managers or admins can adjust stock.
+
+Fields:
+- Product.
+- Adjustment type.
+- Quantity.
+- Reason.
+- Reference number where applicable.
+
+Adjustment types:
+- Increase.
+- Decrease.
+
+C. Stock Issue
+
+Record authorized stock issues.
+
+Every inventory operation must generate a stock movement record.
+
+## Inventory Dashboard
+
+Display:
+
+- Total stock units.
+- In-stock products.
+- Low-stock products.
+- Out-of-stock products.
+- Recently updated inventory.
+
+## Stock Movement History
+
+Create a searchable table containing:
+
+- Product name.
+- SKU.
+- Movement type.
+- Previous quantity.
+- Changed quantity.
+- New quantity.
+- Reason.
+- Reference ID.
+- Updated by.
+- Date and time.
+
+Filters:
+- Product.
+- Movement type.
+- Date range.
+- Updated by.
+
+IMPORTANT:
+
+Never allow inventory quantity to become negative.
+
+All stock changes must be recorded in the StockMovements collection.
+
+Do not allow unauthorized users to modify stock directly.
+
+---
+
+# 11. LOW-STOCK ALERT MODULE
+
+Create a dedicated low-stock alerts page.
+
+Business rule:
+
+A product is considered low stock when:
+
+quantity <= reorderLevel
+
+Display:
+- Product image.
+- Product name.
+- SKU.
+- Category.
+- Supplier.
+- Available quantity.
+- Reorder level.
+- Stock status.
+
+Status types:
+
+- In Stock.
+- Low Stock.
+- Out of Stock.
+
+Highlight low-stock products with warning badges.
+
+Out-of-stock products should have a clear danger indicator.
+
+Provide:
+- Search.
+- Category filter.
+- Supplier filter.
+- Sort by lowest quantity.
+- Export option if implemented.
+
+The dashboard low-stock count must match the actual database query.
+
+---
+
+# 12. ORDER MANAGEMENT MODULE
+
+Create a complete customer order management system.
+
+## Create Order Page
+
+The sales employee should be able to create an order.
+
+Order form:
+
+Customer Details:
+- Customer name.
+- Customer email.
+- Customer phone.
+- Delivery address.
+
+Order Items:
+- Search product.
+- Select product.
+- Enter quantity.
+- View available stock.
+- Display unit price.
+- Calculate line total.
+- Add more products.
+- Remove product lines.
+
+Order Summary:
+- Number of items.
+- Subtotal.
+- Total amount.
+
+The frontend may show an estimated total, but the backend must independently calculate all prices and totals.
+
+## Order List
+
+Display:
+- Order number.
+- Customer name.
+- Order date.
+- Number of items.
+- Total amount.
+- Order status.
+- Created by.
+- Actions.
+
+Features:
+- Search by order number.
+- Search by customer.
+- Filter by status.
+- Filter by date.
+- Sort by order date.
+- Sort by amount.
+- Pagination.
+
+## Order Details Page
+
+Display:
+- Order number.
+- Customer information.
+- Product details.
+- Product SKU.
+- Unit price snapshot.
+- Quantity.
+- Line total.
+- Order total.
+- Order status.
+- Created by.
+- Created date.
+- Status history.
+
+Provide action buttons according to the user's permissions and the order's current state.
+
+---
+
+# 13. ORDER LIFECYCLE
+
+Implement the following order lifecycle.
+
+1. CREATED
+   - Sales employee creates an order.
+   - Order is saved.
+   - Stock is not deducted yet.
+
+2. STOCK VALIDATION
+   - Backend checks availability for every product.
+   - Validate requested quantities.
+   - Reject confirmation if any item has insufficient stock.
+
+3. CONFIRMED
+   - If all products are available, confirm the order.
+   - Deduct/reserve stock consistently.
+   - Record stock movements.
+   - Save the order status change.
+
+4. PROCESSING
+   - Authorized user updates the order to processing.
+
+5. COMPLETED
+   - Authorized user marks the order completed.
+   - Preserve the order for sales reporting.
+
+6. CANCELLED
+   - Eligible orders can be cancelled.
+   - If stock was already deducted, restore it exactly once.
+   - Record corresponding stock movements.
+
+Do not permit invalid state transitions.
+
+Maintain an order status history with:
+- Previous status.
+- New status.
+- Updated by.
+- Reason.
+- Timestamp.
+
+---
+
+# 14. CRITICAL INVENTORY AND ORDER BUSINESS LOGIC
+
+These rules are mandatory.
+
+## Rule 1: Server-side price calculation
+
+Never trust prices or totals sent from the browser.
+
+Fetch current product prices from MongoDB.
+
+Calculate:
+lineTotal = unitPrice × quantity
+
+Calculate the total amount on the backend.
+
+Store the unit price snapshot in each order item.
+
+## Rule 2: Stock validation
+
+Before confirming an order, check the availability of every requested product.
+
+If even one product has insufficient stock:
+- Reject confirmation.
+- Do not deduct stock from any product.
+- Return a clear error message.
+
+## Rule 3: Prevent negative stock
+
+Stock quantity must never become negative.
+
+Use safe atomic updates or database transactions.
+
+## Rule 4: Concurrent order protection
+
+If two users attempt to order the same remaining stock concurrently, prevent overselling.
+
+Use:
+- MongoDB transactions where supported.
+- Conditional atomic updates.
+- Appropriate stock checks.
+- Rollback handling.
+
+Do not rely only on frontend validation.
+
+## Rule 5: Cancellation and stock restoration
+
+When a confirmed or processing order is cancelled:
+- Check whether stock was already deducted.
+- Restore the deducted quantity.
+- Record stock movements.
+- Prevent repeated restoration.
+
+Use an idempotent cancellation strategy.
+
+## Rule 6: Duplicate submission protection
+
+Prevent duplicate order creation and repeated confirmation requests.
+
+Implement suitable idempotency keys or equivalent server-side safeguards.
+
+## Rule 7: Price snapshot
+
+Once an order is created, retain the original unit price snapshot in its order items.
+
+Changes in product catalogue prices must not change historical orders.
+
+## Rule 8: Audit history
+
+Every stock modification must record:
+- Who performed it.
+- What product changed.
+- Previous quantity.
+- New quantity.
+- Quantity changed.
+- Reason.
+- Date and time.
+
+---
+
+# 15. REPORTS AND ANALYTICS MODULE
+
+Create a professional reports section.
+
+Report types:
+
+A. Sales Reports
+- Total sales.
+- Number of completed orders.
+- Average order value.
+- Sales by date.
+- Sales by product.
+- Sales by period.
+
+B. Inventory Reports
+- Total products.
+- Total stock units.
+- Low-stock products.
+- Out-of-stock products.
+- Stock movement summaries.
+
+C. Order Reports
+- Total orders.
+- Pending orders.
+- Confirmed orders.
+- Processing orders.
+- Completed orders.
+- Cancelled orders.
+
+D. Product Reports
+- Best-selling products.
+- Least-selling products.
+- Products with low inventory.
+- Products by category.
+
+## Report Features
+
+- Date range selection.
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- CSV export.
+- Printable report view.
+
+All reports must use real database information.
+
+Define sales consistently, preferably using completed orders, and document the calculation.
+
+---
+
+# 16. USER MANAGEMENT MODULE
+
+Admin-only module.
+
+Features:
+
+- Create user.
+- Update user.
+- Assign role.
+- Activate user.
+- Deactivate user.
+- View users.
+- Search by name.
+- Search by email.
+- Filter by role.
+
+User fields:
+- Name.
+- Email.
+- Password.
+- Role.
+- Active status.
+- Created date.
+
+Roles:
+- Admin.
+- Inventory Manager.
+- Sales Employee.
+- Viewer.
+
+Prevent users from accessing features outside their permissions.
+
+Prevent accidental deactivation of the last active administrator.
+
+---
+
+# 17. MONGODB DATABASE DESIGN
+
+Use Mongoose schemas and models.
+
+Create the following collections.
+
+## Users
+
+Fields:
+- name
+- email (unique)
+- passwordHash
+- role
+- isActive
+- createdAt
+- updatedAt
+
+## Categories
+
+Fields:
+- categoryName
+- description
+- isActive
+- createdAt
+- updatedAt
+
+## Suppliers
+
+Fields:
+- supplierName
+- email
+- phone
+- address
+- isActive
+- createdAt
+- updatedAt
+
+## Products
+
+Fields:
+- name
+- SKU (unique)
+- description
+- image
+- categoryId
+- supplierId
+- price
+- quantity
+- reorderLevel
+- isActive
+- createdAt
+- updatedAt
+
+## Orders
+
+Fields:
+- orderNumber (unique)
+- customerName
+- customerEmail
+- customerPhone
+- deliveryAddress
+- items[]
+- totalAmount
+- status
+- createdBy
+- statusHistory[]
+- stockDeducted
+- idempotencyKey where applicable
+- createdAt
+- updatedAt
+
+Order item fields:
+- productId
+- productNameSnapshot
+- SKUSnapshot
+- unitPrice
+- quantity
+- lineTotal
+
+## StockMovements
+
+Fields:
+- productId
+- movementType
+- quantity
+- previousQuantity
+- newQuantity
+- referenceId
+- reason
+- updatedBy
+- createdAt
+
+Use proper MongoDB references.
+
+Add indexes for:
+- User email.
+- Product SKU.
+- Product name.
+- Category ID.
+- Supplier ID.
+- Order number.
+- Order status.
+- Order creation date.
+- Stock movement product ID.
+- Stock movement creation date.
+
+Use validation and appropriate data types.
+
+---
+
+# 18. REQUIRED PROJECT FOLDER STRUCTURE
+
+Maintain a clean and professional project architecture.
+
+Use the following structure:
+
+smart-inventory-order-management-system/
+
+    client/
+        public/
+        src/
+            assets/
+            components/
+                common/
+                layout/
+                dashboard/
+                products/
+                categories/
+                suppliers/
+                inventory/
+                orders/
+                reports/
+            pages/
+                auth/
+                dashboard/
+                products/
+                categories/
+                suppliers/
+                inventory/
+                orders/
+                reports/
+                users/
+            layouts/
+            routes/
+            services/
+                api.js
+                authService.js
+            context/
+                AuthContext.jsx
+                AppContext.jsx
+            hooks/
+            utils/
+            styles/
+            App.jsx
+            main.jsx
+        package.json
+
+    server/
+        src/
+            config/
+                db.js
+            models/
+                User.js
+                Category.js
+                Supplier.js
+                Product.js
+                Order.js
+                StockMovement.js
+            routes/
+                authRoutes.js
+                userRoutes.js
+                productRoutes.js
+                categoryRoutes.js
+                supplierRoutes.js
+                inventoryRoutes.js
+                orderRoutes.js
+                reportRoutes.js
+            controllers/
+            services/
+            middleware/
+                authMiddleware.js
+                roleMiddleware.js
+                errorMiddleware.js
+            validators/
+            utils/
+            tests/
+            app.js
+            server.js
+        package.json
+
+    docs/
+        architecture.md
+        database-schema.md
+        api-documentation.md
+
+    .gitignore
+    README.md
+    .env.example
+
+You may create additional files when required, but maintain this architecture.
+
+Keep business logic inside services instead of putting all logic inside route files.
+
+Use reusable frontend components.
+
+---
+
+# 19. BACKEND REST API REQUIREMENTS
+
+Build modular REST APIs.
+
+Suggested endpoints:
+
+## Authentication
+
+POST /api/auth/login
+POST /api/auth/logout
+GET /api/auth/me
+
+## Users
+
+GET /api/users
+POST /api/users
+GET /api/users/:id
+PUT /api/users/:id
+PATCH /api/users/:id/status
+
+## Products
+
+GET /api/products
+POST /api/products
+GET /api/products/:id
+PUT /api/products/:id
+PATCH /api/products/:id/status
+
+## Categories
+
+GET /api/categories
+POST /api/categories
+GET /api/categories/:id
+PUT /api/categories/:id
+PATCH /api/categories/:id/status
+
+## Suppliers
+
+GET /api/suppliers
+POST /api/suppliers
+GET /api/suppliers/:id
+PUT /api/suppliers/:id
+PATCH /api/suppliers/:id/status
+
+## Inventory
+
+GET /api/inventory
+GET /api/inventory/low-stock
+POST /api/inventory/receive
+POST /api/inventory/adjust
+POST /api/inventory/issue
+GET /api/inventory/movements
+
+## Orders
+
+GET /api/orders
+POST /api/orders
+GET /api/orders/:id
+POST /api/orders/:id/confirm
+PATCH /api/orders/:id/status
+POST /api/orders/:id/cancel
+
+## Reports
+
+GET /api/reports/dashboard
+GET /api/reports/sales
+GET /api/reports/inventory
+GET /api/reports/orders
+GET /api/reports/top-products
+
+Implement:
+- Correct HTTP methods.
+- Proper status codes.
+- Request validation.
+- Authentication.
+- Role authorization.
+- Pagination.
+- Sorting.
+- Filtering.
+- Centralized error handling.
+- Consistent JSON responses.
+
+Example response format:
+
+{
+  "success": true,
+  "message": "Products retrieved successfully",
+  "data": [],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 0,
+    "totalPages": 0
+  }
+}
+
+---
+
+# 20. FRONTEND ROUTING AND PROTECTED PAGES
+
+Use React Router DOM.
+
+Create separate route groups for:
+
+- Public routes.
+- Authenticated routes.
+- Admin routes.
+- Inventory Manager routes.
+- Sales Employee routes.
+- Viewer routes.
+
+If an unauthorized user tries to access a restricted page:
+- Prevent access.
+- Redirect appropriately.
+- Display an access-denied message where appropriate.
+
+Do not rely on frontend route protection alone.
+
+---
+
+# 21. VALIDATION AND ERROR HANDLING
+
+Implement both frontend and backend validation.
+
+Examples:
+
+- Required fields.
+- Valid email.
+- Valid phone number.
+- Positive product price.
+- Positive order quantity.
+- Unique SKU.
+- Valid category and supplier references.
+- Valid order status transitions.
+- Sufficient stock.
+- Valid MongoDB ObjectIds.
+
+Show understandable messages.
+
+Examples:
+
+"Product SKU already exists."
+
+"Insufficient stock. Available quantity: 5."
+
+"Only administrators can manage users."
+
+"Order has already been cancelled."
+
+"Stock adjustment completed successfully."
+
+Never display raw server stack traces to users.
+
+---
+
+# 22. SAMPLE DATA AND INITIAL SETUP
+
+Create a database seed script.
+
+Insert realistic sample records:
+
+- 4 user roles.
+- At least 5 categories.
+- At least 5 suppliers.
+- At least 20 products.
+- At least 10 customer orders.
+- Stock movement records.
+
+Create products across categories such as:
+- Electronics.
+- Home Appliances.
+- Office Supplies.
+- Accessories.
+- Grocery.
+
+Include:
+- Normal stock products.
+- Low-stock products.
+- Out-of-stock products.
+
+Use realistic product images through reliable image URLs or a suitable upload solution.
+
+Sample data should be inserted through the backend seed process, not hardcoded into React components.
+
+Provide a secure initial admin creation process.
+
+---
+
+# 23. TESTING REQUIREMENTS
+
+Testing is mandatory.
+
+Create unit and integration tests for:
+
+1. User login.
+2. Password hashing.
+3. JWT authentication.
+4. Role permissions.
+5. Product creation.
+6. Duplicate SKU prevention.
+7. Stock receipt.
+8. Stock adjustment.
+9. Stock validation.
+10. Order creation.
+11. Order confirmation.
+12. Insufficient stock rejection.
+13. Concurrent stock deduction.
+14. Order cancellation.
+15. Preventing duplicate stock restoration.
+16. Report calculations.
+
+Important test cases:
+
+TEST CASE 1:
+Available stock = 10.
+Requested quantity = 4.
+Expected result: Order confirmation succeeds and stock becomes 6.
+
+TEST CASE 2:
+Available stock = 3.
+Requested quantity = 5.
+Expected result: Confirmation rejected and stock remains 3.
+
+TEST CASE 3:
+Available stock = 5.
+Two users simultaneously request 4 units.
+Expected result: Only one confirmation succeeds. Stock never becomes negative.
+
+TEST CASE 4:
+Available stock = 10.
+Order confirmed for 3 units.
+Expected stock = 7.
+Order cancelled.
+Expected stock = 10.
+
+TEST CASE 5:
+Cancel the same order twice.
+Expected result: Stock is restored only once.
+
+TEST CASE 6:
+Viewer attempts to adjust stock.
+Expected result: HTTP 403 Forbidden.
+
+---
+
+# 24. SECURITY REQUIREMENTS
+
+Implement:
+
+- bcrypt password hashing.
+- JWT authentication.
+- Backend role-based access control.
+- Input validation.
+- Secure environment variables.
+- MongoDB injection protection.
+- Appropriate CORS configuration.
+- Rate limiting for sensitive authentication endpoints.
+- Safe error handling.
+- No exposure of passwords or secrets.
+- Secure handling of user-supplied data.
+
+Never commit .env files.
+
+Create .env.example containing placeholder values only.
+
+---
+
+# 25. README AND DOCUMENTATION
+
+Create a complete README.md.
+
+Include:
+
+1. Project introduction.
+2. Business problem.
+3. Project objectives.
+4. Technologies used.
+5. System architecture.
+6. Main features.
+7. User roles.
+8. Folder structure.
+9. Database collections.
+10. Installation instructions.
+11. Environment configuration.
+12. MongoDB setup.
+13. Backend execution.
+14. Frontend execution.
+15. Seed data instructions.
+16. API documentation.
+17. Testing instructions.
+18. Screenshots section.
+19. Deployment instructions.
+
+Also create:
+- System architecture diagram.
+- Database relationship diagram.
+- Order lifecycle flowchart.
+- Inventory stock movement flowchart.
+
+---
+
+# 26. DEVELOPMENT AND EXECUTION INSTRUCTIONS
+
+Do not generate everything as disconnected code snippets.
+
+Create the complete project in the current Antigravity workspace.
+
+First inspect the workspace and identify existing files before modifying anything.
+
+Follow this development sequence:
+
+PHASE 1: Project setup
+- Create client and server folders.
+- Configure npm.
+- Install dependencies.
+- Configure environment variables.
+- Establish MongoDB connection.
+
+PHASE 2: Backend foundation
+- Create models.
+- Create middleware.
+- Create authentication APIs.
+- Implement role-based authorization.
+- Implement centralized error handling.
+
+PHASE 3: Business modules
+- Product management.
+- Category management.
+- Supplier management.
+- Inventory management.
+- Stock movement history.
+- Order management.
+- Transaction-safe stock updates.
+- Reports.
+- User management.
+
+PHASE 4: Frontend foundation
+- Set up React.
+- Configure React Router.
+- Set up Context API.
+- Configure Axios.
+- Create application layout.
+- Create navigation and reusable components.
+- Implement responsive light-theme design.
+
+PHASE 5: Frontend modules
+- Login.
+- Dashboard.
+- Products.
+- Categories.
+- Suppliers.
+- Inventory.
+- Stock movements.
+- Orders.
+- Low-stock alerts.
+- Reports.
+- User management.
+
+PHASE 6: Integration
+- Connect every frontend page to backend APIs.
+- Implement loading states.
+- Implement error states.
+- Implement success notifications.
+- Verify authentication and role permissions.
+
+PHASE 7: Testing
+- Run frontend and backend.
+- Test every major workflow.
+- Verify stock calculations.
+- Test order confirmation and cancellation.
+- Test concurrent stock updates.
+- Fix errors.
+
+PHASE 8: Documentation
+- Complete README.
+- Create architecture diagrams.
+- Create database schema documentation.
+- Document API endpoints.
+- Prepare sample data and test evidence.
+
+---
+
+# 27. IMPORTANT DEVELOPMENT RULES
+
+Follow these rules throughout development.
+
+1. Build a complete working full-stack application.
+2. Use the specified MERN technology stack.
+3. Maintain clean and modular code.
+4. Do not use static dummy dashboards.
+5. Do not hardcode business data in frontend components.
+6. Connect all functional screens to backend APIs.
+7. Do not create buttons that do nothing.
+8. Do not leave incomplete pages.
+9. Do not use placeholder navigation.
+10. Do not bypass authentication.
+11. Do not implement frontend-only authorization.
+12. Do not allow negative stock.
+13. Do not allow overselling.
+14. Do not allow duplicate cancellation stock restoration.
+15. Do not trust frontend prices or order totals.
+16. Use database transactions or a documented safe alternative.
+17. Implement proper loading, empty and error states.
+18. Keep the UI consistent across every page.
+19. Ensure all forms are validated.
+20. Ensure all major business workflows are tested.
+
+If an implementation detail is unclear, choose a secure, maintainable solution that preserves the stated business rules.
+
+Do not silently remove requirements to simplify development.
+
+---
+
+# 28. FINAL ACCEPTANCE CRITERIA
+
+The project will be considered complete only when:
+
+- The React frontend runs successfully.
+- The Express backend runs successfully.
+- MongoDB connects successfully.
+- JWT authentication works.
+- All four roles work correctly.
+- Products can be created and managed.
+- Categories can be managed.
+- Suppliers can be managed.
+- Inventory receipts and adjustments work.
+- Stock movement history is recorded.
+- Orders can be created.
+- Stock is validated before confirmation.
+- Stock is deducted correctly.
+- Overselling is prevented.
+- Order cancellation restores stock exactly once.
+- Low-stock alerts work.
+- Dashboard statistics are based on actual database data.
+- Reports display accurate information.
+- User permissions are enforced on the backend.
+- All major forms and buttons work.
+- Responsive design works on mobile and desktop.
+- Testing is completed.
+- Documentation is available.
+- The project can be started using the documented commands.
+
+# FINAL INSTRUCTION TO ANTIGRAVITY
+
+Start by inspecting the current workspace.
+
+Then create and implement the complete Smart Inventory and Order Management System using the specified MERN stack.
+
+Prioritize business logic, database consistency, security and functional integration alongside the Amazon-inspired professional light-theme UI/UX.
+
+Do not stop after creating the frontend.
+
+Do not stop after creating the backend structure.
+
+Continue implementing, integrating, testing and fixing errors until the acceptance criteria are satisfied.
+
+At the end, provide:
+
+1. Completed project folder structure.
+2. List of implemented features.
+3. Database configuration instructions.
+4. Required environment variables.
+5. Commands to install dependencies.
+6. Commands to run frontend and backend.
+7. Seed data instructions.
+8. Test results.
+9. Known limitations, if any.
+
+Build the actual application in the workspace, not merely a plan or explanation.

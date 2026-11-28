@@ -1,0 +1,6 @@
+{
+  "name": "Smart Inventory & Order Management System",
+  "description": "Production MERN inventory control, stock movement audit, supplier management, and transaction-safe order fulfillment platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
