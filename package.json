@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "seed": "tsx server/src/utils/seed.js",
+    "seed:prod": "NODE_ENV=production ALLOW_PRODUCTION_SEED=true tsx server/src/utils/seed.js",
     "test": "tsx --test server/src/tests/*.test.js",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
